@@ -1,0 +1,17 @@
+{
+  "name": "study-programme-server",
+  "version": "1.0.0",
+  "description": "Assignment 8 - first Express server (CMP309)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [],
+  "author": "Abdurrahman Gözen",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "type": "module"
+}
