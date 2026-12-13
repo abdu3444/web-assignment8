@@ -3,8 +3,45 @@ import express from 'express';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// ---- data ----
+const COURSES = [
+  { id: 1, title: 'Introduction to Programming', credits: 6 },
+  { id: 2, title: 'Web Programming', credits: 5 },
+  { id: 3, title: 'Database Systems', credits: 5 },
+  { id: 4, title: 'Software Engineering', credits: 4 },
+];
+
+// ---- routes ----
 app.get('/hello', (req, res) => {
   res.send("Hello from Abdurrahman's server");
+});
+
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nDisallow: /api/admin\n');
+});
+
+app.get('/old-page', (req, res) => {
+  res.redirect('/hello');
+});
+
+app.get('/api/courses', (req, res) => {
+  res.json(COURSES);
+});
+
+app.get('/api/status', (req, res) => {
+  res.json({
+    status: 'ok',
+    nodeVersion: process.version,
+    uptimeSeconds: Math.round(process.uptime()),
+  });
+});
+
+app.get('/api/headers', (req, res) => {
+  res.json({
+    userAgent: req.get('User-Agent') ?? null,
+    accept: req.get('Accept') ?? null,
+  });
 });
 
 app.listen(PORT, () => {
