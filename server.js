@@ -75,6 +75,16 @@ app.get('/api/stats', (req, res) => {
   res.json({ requestsServed });
 });
 
+// ---- 404 fallback: registered LAST so it never hides a real route ----
+// (Express 5 does not accept app.get('*'); app.use without a path matches everything)
+app.use((req, res) => {
+  if (req.path.startsWith('/api')) {
+    res.status(404).json({ error: 'Not found' });
+  } else {
+    res.status(404).type('text/plain').send(`Page not found: ${req.path}`);
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
 });
