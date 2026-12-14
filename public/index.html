@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applied Software Engineering Programme</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Applied Software Engineering Programme</h1>
+    <p class="subtitle">A made-up two-year study programme – information server</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>
+        The Applied Software Engineering Programme teaches students how to design, build and
+        run real web applications. Courses mix theory with weekly projects, and every student
+        finishes the programme with a portfolio of working software.
+      </p>
+      <p>Use the buttons below to try every API route of this server.</p>
+    </section>
+
+    <section class="buttons">
+      <button data-method="GET" data-url="/api/courses">GET /api/courses</button>
+      <button data-method="GET" data-url="/api/status">GET /api/status</button>
+      <button data-method="GET" data-url="/api/headers">GET /api/headers</button>
+      <button data-method="POST" data-url="/api/subscribe">POST /api/subscribe</button>
+      <button data-method="GET" data-url="/api/admin">GET /api/admin</button>
+      <button data-method="GET" data-url="/api/stats">GET /api/stats</button>
+      <button data-method="GET" data-url="/api/does-not-exist">GET /api/does-not-exist</button>
+    </section>
+
+    <section class="result">
+      <h2>Response</h2>
+      <p id="status">Click a button to send a request.</p>
+      <pre id="body"></pre>
+    </section>
+  </main>
+
+  <footer>Abdurrahman Gözen – 230408029 – CMP309 Web Programming</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

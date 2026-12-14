@@ -1,7 +1,12 @@
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// absolute path of this file's folder, so the server works from any working directory
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // ---- data ----
 const COURSES = [
@@ -29,6 +34,9 @@ function requestCounter(req, res, next) {
 
 app.use(requestLogger);
 app.use(requestCounter);
+
+// ---- static files: GET / serves public/index.html ----
+app.use(express.static(path.join(__dirname, 'public')));
 
 // ---- routes ----
 app.get('/hello', (req, res) => {
