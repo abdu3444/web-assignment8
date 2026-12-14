@@ -42,6 +42,11 @@ button {
   font-family: monospace;
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
 button:hover {
   background: #e3ebf5;
 }

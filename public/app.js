@@ -2,11 +2,18 @@
 
 const statusEl = document.getElementById('status');
 const bodyEl = document.getElementById('body');
+const buttons = document.querySelectorAll('button[data-url]');
+
+function setButtonsDisabled(disabled) {
+  buttons.forEach((b) => { b.disabled = disabled; });
+}
 
 async function callRoute(method, url) {
   statusEl.textContent = `Sending ${method} ${url} ...`;
   statusEl.className = '';
   bodyEl.textContent = '';
+  setButtonsDisabled(true);
+  const started = performance.now();
 
   try {
     const response = await fetch(url, { method }); // relative URL -> same server
@@ -20,17 +27,20 @@ async function callRoute(method, url) {
       text = await response.text();
     }
 
-    statusEl.textContent = `${method} ${url} → ${response.status} ${response.statusText}`;
+    const ms = Math.round(performance.now() - started);
+    statusEl.textContent = `${method} ${url} → ${response.status} ${response.statusText} (${ms} ms)`;
     statusEl.className = response.ok ? 'ok' : 'error';
     bodyEl.textContent = text;
   } catch (error) {
     // network error: the server is not running, etc.
     statusEl.textContent = `Request failed: ${error.message}`;
     statusEl.className = 'error';
+  } finally {
+    setButtonsDisabled(false);
   }
 }
 
-document.querySelectorAll('button[data-url]').forEach((button) => {
+buttons.forEach((button) => {
   button.addEventListener('click', () => {
     callRoute(button.dataset.method, button.dataset.url);
   });
