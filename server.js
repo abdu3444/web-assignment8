@@ -11,6 +11,25 @@ const COURSES = [
   { id: 4, title: 'Software Engineering', credits: 4 },
 ];
 
+// ---- middleware (registered before the routes) ----
+let requestsServed = 0;
+
+// 1. request logger: one line per request
+function requestLogger(req, res, next) {
+  const time = new Date().toISOString();
+  console.log(`[${time}] ${req.method} ${req.originalUrl}`);
+  next();
+}
+
+// 2. request counter: counts every request that reaches the server
+function requestCounter(req, res, next) {
+  requestsServed += 1;
+  next();
+}
+
+app.use(requestLogger);
+app.use(requestCounter);
+
 // ---- routes ----
 app.get('/hello', (req, res) => {
   res.send("Hello from Abdurrahman's server");
@@ -50,6 +69,10 @@ app.post('/api/subscribe', (req, res) => {
 
 app.get('/api/admin', (req, res) => {
   res.status(403).json({ error: 'Forbidden' });
+});
+
+app.get('/api/stats', (req, res) => {
+  res.json({ requestsServed });
 });
 
 app.listen(PORT, () => {
